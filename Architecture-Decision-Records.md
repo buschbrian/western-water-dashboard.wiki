@@ -1,0 +1,47 @@
+# Architecture Decision Records
+
+Why the project is built the way it is. Code shows what was built; the [records](https://github.com/buschbrian/utah-reservoir-dashboard/tree/main/docs/decisions) explain why, and what was rejected on the way.
+
+Each record is written when the decision is made and **not edited afterwards** except to change its status. When a decision changes, a new record supersedes the old one — the history is the point. Where an ADR and the [modernization plan](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/MODERNIZATION_PLAN.md) overlap, the plan is the narrative and the record is the decision.
+
+## Index
+
+Links go to the records in the repository. Superseded records remain part of the history — read them with their successor.
+
+| | Decision | Status |
+|---|---|---|
+| [ADR-001](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-001-adopt-a-build-step.md) | Adopt a build step, retiring the zero-build constraint | Accepted |
+| [ADR-002](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-002-data-is-copied-never-bundled.md) | Runtime data is copied into the published output, never bundled | Accepted |
+| [ADR-003](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-003-capacity-from-the-national-inventory-of-dams.md) | Take reservoir capacity from the National Inventory of Dams | Accepted |
+| [ADR-004](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-004-no-api-key-and-refuse-credential-challenges.md) | Run the ArcGIS map without an API key, and refuse credential challenges | Accepted |
+| [ADR-005](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-005-commit-generalized-watershed-boundaries.md) | Commit one generalized watershed boundary file | Accepted |
+| [ADR-006](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-006-simplified-technical-english.md) | Write all visible text in Simplified Technical English | Accepted |
+| [ADR-007](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-007-two-rendering-engines.md) | Keep two rendering engines, and keep the old pages live | Superseded by ADR-016 |
+| [ADR-008](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-008-one-class-break-table.md) | One class-break table is the single source of truth for colour | Accepted |
+| [ADR-009](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-009-geography-is-drainage-areas-that-touch-utah.md) | The dashboard's geography is drainage areas that intersect Utah | Superseded by ADR-010 |
+| [ADR-010](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-010-colorado-and-great-basin-systems-only.md) | Narrow the geography to the Colorado and Great Basin systems | Accepted |
+| [ADR-011](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-011-separate-location-scope-from-lake-powell.md) | Separate reservoir location from Lake Powell inclusion | Superseded by ADR-013 |
+| [ADR-012](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-012-build-phase-2-beside-production.md) | Build the Phase 2 shell beside the production pages | Superseded by ADR-019 |
+| [ADR-013](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-013-count-reservoirs-whose-waterbody-intersects-utah.md) | Count reservoirs whose waterbody intersects Utah | Accepted |
+| [ADR-014](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-014-use-the-ugrc-utah-state-boundary.md) | Use the maintained UGRC Utah state boundary | Accepted |
+| [ADR-015](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-015-confirm-a-dam-by-position-before-name.md) | Confirm a reservoir's dam by position before name | Accepted |
+| [ADR-016](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-016-arcgis-is-the-primary-application.md) | Make ArcGIS the primary application and keep legacy pages for comparison | Superseded by ADR-019 |
+| [ADR-017](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-017-map-geography-comes-from-the-drainage-areas.md) | The map's geography is derived from the drainage areas | Accepted |
+| [ADR-018](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-018-reference-data-ships-as-one-versioned-export.md) | Capacity and geography ship as one versioned reference export | Accepted |
+| [ADR-019](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-019-cut-over-the-root-and-chain-refresh-deploys.md) | Put ArcGIS 5.1 at the root and deploy successful refreshes | Superseded by ADR-031 |
+| [ADR-020](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-020-every-published-reservoir-is-reachable.md) | Every published reservoir is reachable from the map | Accepted |
+| [ADR-021](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-021-snow-telemetry-goes-on-a-view-of-its-own.md) | Snow telemetry goes on a view of its own | Accepted |
+| [ADR-022](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-022-scale-the-reservoir-symbols-with-the-view.md) | Scale the reservoir symbols with the view | Superseded by ADR-025 |
+| [ADR-023](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-023-fill-the-empty-drainage-areas.md) | Add reviewed sites to the empty drainage areas | Accepted |
+| [ADR-024](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-024-use-full-resolution-watersheds-for-snow-sites.md) | Use full-resolution watersheds for snow sites | Accepted |
+| [ADR-025](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-025-keep-map-symbols-fixed-and-label-each-drainage-area-once.md) | Keep map symbols fixed and label each drainage area once | Superseded by ADR-027 |
+| [ADR-026](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-026-quote-machine-identifiers-in-api-documentation.md) | Quote machine identifiers in API documentation | Accepted |
+| [ADR-027](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-027-use-css-pixels-for-map-symbols-and-opening-labels.md) | Use CSS pixels for map symbols and opening labels | Superseded by ADR-030 |
+| [ADR-028](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-028-use-equal-bands-and-a-colorblind-safe-ramp.md) | Use equal storage bands and a colorblind-safe ramp | Accepted |
+| [ADR-029](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-029-the-table-narrows-where-the-map-dims.md) | The table narrows where the map dims | Accepted |
+| [ADR-030](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-030-draw-drainage-area-names-below-reservoirs.md) | Draw drainage-area names below reservoir symbols | Accepted |
+| [ADR-031](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-031-retire-comparison-implementations-and-redirect-their-urls.md) | Retire comparison implementations and redirect their URLs | Accepted |
+
+## Adding a new record
+
+Write it when the decision is made, in the same numbered format, and never edit an accepted record afterwards except to mark it superseded. If later work contradicts an accepted ADR, that is the signal to write a new one — not to quietly change the old one.
