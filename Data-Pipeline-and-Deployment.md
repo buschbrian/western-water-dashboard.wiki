@@ -7,7 +7,8 @@ The data refresh, the site build, and the deploy are one chain: the pipeline com
 `refresh_reservoirs.py` rebuilds `reservoirs.json` every morning from observations dating to 2015:
 
 - Fetches current storage from the Bureau of Reclamation (RISE) and the Natural Resources Conservation Service (AWDB).
-- Computes percent full, weekly normals, history rank, 7/30/365-day changes, and 12-month histories per reservoir, plus capacity-weighted drainage-area rollups (`huc.py`).
+- Computes percent full, weekly normals against both comparison periods, history rank, 7/30/365-day changes, and 12-month histories per reservoir, plus capacity-weighted drainage-area rollups (`huc.py`).
+- Reads `normals.json` for the standard 1991–2020 normals and attaches them beside the ones it works out live. That file is built separately by `tools/build_normal_baselines.py` and committed, not fetched each morning: a median over a period that has ended cannot change, and re-requesting thirty years of readings for 69 reservoirs daily would multiply the refresh's request volume for an identical answer. A missing `normals.json` costs the standard period and nothing else — the publish still runs and every reservoir reports it as unavailable.
 - **Keeps the last good record** when an individual source cannot be reached, marking it late data (daily sources are late after two days, month-end sources after 45).
 - **Refuses to publish a broadly failed run** — a bad morning cannot wipe the file.
 - Maintains the late-data tracking issue on GitHub.

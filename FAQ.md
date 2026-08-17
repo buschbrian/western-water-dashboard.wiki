@@ -19,7 +19,16 @@ A drainage area is in scope when it touches Utah *and* belongs to the Colorado R
 Water does not stop at the state line. Reservoirs are assigned by where their dam drains, and basins that drain through Utah are part of Utah's water story — every published drainage area has tracked storage, including reviewed Colorado and Wyoming sites.
 
 **Is "normal for this week" a long-term climate average?**
-No — it is the median of observations near the same calendar date from 2015 onward, which is a predominantly dry record. The methods page carries this warning; treat the comparison as "versus recent years", not "versus history".
+It is now, and you can choose. The storage map has a **Compare against** control with two periods: the standard 1991–2020 climate period, which it opens on, and the years this site collects (2015 onward). Every comparison names which one it used and how many years stand behind it.
+
+**Why did the numbers drop when the comparison period changed?**
+Because the old one flattered them. Until August 2026 the only "normal" was a median over 2015 onward, and nobody chose that period — 2015 is simply where the data pipeline starts asking. Those years are the driest stretch in the modern record here, so every reservoir was being measured against a drought. Lake Powell reads 44.6% of normal against 2015–2025 and 35.0% against 1991–2020. Both are correct; the second is the standard, and it is the same period the snowpack page has always used. Choose "Recent years" in the control to see the earlier figures.
+
+**Why do some reservoirs not offer the standard period?**
+They are younger than it. Jackson Flat's dam dates from 2017, so it has three years inside 1991–2020, and a median of three winters is not a climate normal — showing one under that label would be true in every word and wrong as a whole. Sixty-three of the sixty-nine reservoirs clear the threshold; the rest fall back to the other period and say so in the same sentence as the number.
+
+**Does the history rank follow the comparison period?**
+No, and that is deliberate. A percentile needs the whole population of earlier values, not one median, and the population this site holds starts in 2015. Making the rank appear to follow the control while it did not would be worse than leaving it where it is, so it stays and the methods page says so.
 
 **Can I use the data in my own project?**
 Yes. The JSON the site reads is published at stable paths with full field documentation — see [[Data and Public API]] and the [data page](https://buschbrian.github.io/utah-reservoir-dashboard/data.html). It refreshes every morning; source values are provisional and can be revised by their publishers.

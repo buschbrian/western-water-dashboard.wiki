@@ -14,7 +14,7 @@ Links go to the records in the repository. Superseded records remain part of the
 | [ADR-002](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-002-data-is-copied-never-bundled.md) | Runtime data is copied into the published output, never bundled | Accepted |
 | [ADR-003](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-003-capacity-from-the-national-inventory-of-dams.md) | Take reservoir capacity from the National Inventory of Dams | Accepted |
 | [ADR-004](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-004-no-api-key-and-refuse-credential-challenges.md) | Run the ArcGIS map without an API key, and refuse credential challenges | Accepted |
-| [ADR-005](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-005-commit-generalized-watershed-boundaries.md) | Commit one generalized watershed boundary file | Accepted |
+| [ADR-005](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-005-commit-generalized-watershed-boundaries.md) | Commit one generalized watershed boundary file | Superseded by ADR-037 |
 | [ADR-006](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-006-simplified-technical-english.md) | Write all visible text in Simplified Technical English | Accepted |
 | [ADR-007](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-007-two-rendering-engines.md) | Keep two rendering engines, and keep the old pages live | Superseded by ADR-016 |
 | [ADR-008](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-008-one-class-break-table.md) | One class-break table is the single source of truth for colour | Accepted |
@@ -41,6 +41,21 @@ Links go to the records in the repository. Superseded records remain part of the
 | [ADR-029](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-029-the-table-narrows-where-the-map-dims.md) | The table narrows where the map dims | Accepted |
 | [ADR-030](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-030-draw-drainage-area-names-below-reservoirs.md) | Draw drainage-area names below reservoir symbols | Accepted |
 | [ADR-031](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-031-retire-comparison-implementations-and-redirect-their-urls.md) | Retire comparison implementations and redirect their URLs | Accepted |
+| [ADR-032](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-032-one-colour-language-per-map-across-pages.md) | One colour language per map, enforced across pages | Accepted |
+| [ADR-033](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-033-open-every-map-on-the-oceans-basemap.md) | Open every map on the Oceans basemap | Accepted |
+| [ADR-034](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-034-hosted-boundary-layers-with-a-deadline.md) | Take state and county boundaries from hosted services, against a deadline | Accepted |
+| [ADR-035](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-035-a-label-ladder-tied-to-containment.md) | A label ladder tied to containment, shared with the symbols | Accepted |
+| [ADR-036](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-036-accessibility-is-a-gate-and-a-measured-content-policy.md) | Make accessibility a gate, and write the content policy from measurement | Accepted |
+| [ADR-037](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-037-refetch-the-boundaries-at-the-resolution-the-source-stops-adding.md) | Refetch the drainage boundaries at the resolution the source stops adding detail | Accepted |
+| [ADR-038](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-038-split-the-snow-classes-and-move-to-a-scientific-colour-map.md) | Split the bottom snow class, and take the ramp from a scientific colour map | Accepted |
+| [ADR-039](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-039-draw-percent-full-with-a-sequential-ramp.md) | Draw percent full with a sequential ramp, and free the ring from it | Accepted |
+| [ADR-040](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-040-open-the-snow-map-on-the-season-peak.md) | Open the snow map on the season's peak snow | Accepted |
+| [ADR-041](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-041-let-the-reader-choose-the-comparison-period.md) | Let the reader choose the comparison period, and open on the standard one | Accepted |
+| [ADR-042](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-042-sink-the-basemaps-reference-layers-below-the-data.md) | Sink the basemap's reference layers below this project's data | Accepted |
+| [ADR-043](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-043-shade-thematic-fills-from-above-with-a-no-key-hillshade.md) | Shade thematic fills from above, with a hillshade that needs no key | Accepted |
+| [ADR-044](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-044-the-view-envelope-is-the-views-own.md) | The zoom envelope belongs to the view, not to the frozen module | Accepted |
+| [ADR-045](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-045-name-the-site-for-the-water-and-each-page-for-its-subject.md) | Name the site for the water, and each page for its own subject | Accepted |
+| [ADR-046](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-046-never-subtract-shares-with-different-denominators.md) | Never subtract two shares with different denominators | Accepted |
 
 ## Adding a new record
 

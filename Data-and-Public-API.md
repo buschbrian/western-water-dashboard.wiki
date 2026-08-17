@@ -28,8 +28,8 @@ Every reservoir record names its provider, station or item identifier, data freq
 ## Metric definitions
 
 - **Percent full** is current storage divided by capacity; where capacity is unavailable, the highest observed storage since 2015 is the fallback full level.
-- **Normal for this week** is the median observation near the same calendar date in prior years (2015 onward — a predominantly dry record, and the methods page says so).
-- **History rank** compares the current value with observations near the same date in prior years; the current year is not ranked against itself.
+- **Normal for this week** is the median observation within seven days of the same calendar date, across a period the reader chooses. Both are published on every reservoir under `baselines`: `climate` is the standard 1991–2020 period, built once from the providers' full records and committed as `normals.json`, and `recent` is every year this site collects. Each carries `sample_years` and `covers_full_period`, and `climate` is `null` for a reservoir younger than the period rather than being filled in from the other. The map opens on the climate period.
+- **History rank** compares the current value with observations near the same date in prior years; the current year is not ranked against itself. It always uses the years this site collects, whichever comparison period is selected, because a percentile needs the whole population rather than one median — the methods page states this.
 - **Change** is reported over 7, 30, and 365 days where the source frequency supports it — a monthly source cannot support a meaningful 7-day change.
 - **Freshness** is per reservoir: daily sources are late after two days, month-end sources after 45.
 - **Drainage-area and statewide percentages** are capacity-weighted — `sum(current storage) / sum(full level)` — and describe only the reservoirs this dashboard tracks, never all water in a basin. The reservoir count and combined full level are always shown beside the percentage.

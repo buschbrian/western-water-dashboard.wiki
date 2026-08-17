@@ -26,6 +26,8 @@ The map needs network access for basemap services; stored reservoir data still l
 | `node tests/smoke.mjs` | Compatibility-redirect contract in Chromium. |
 | `node tests/smoke-modern.mjs` | Full ArcGIS application smoke test. |
 | `python refresh_reservoirs.py --dry-run` | Validate a data refresh without writing. |
+| `python tools/build_normal_baselines.py` | Rebuild `normals.json`, the committed 1991–2020 climate normals. Slow (about 20 minutes, thirty years of readings for 69 reservoirs) and deliberately not part of any build — run it when the standard period moves or a reservoir joins the roster. |
+| `node tools/audit-transfer.mjs` | Per-page request, byte, and host audit. The measurement the content policy is written from. |
 
 Verify before you finish:
 
@@ -52,6 +54,9 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/Ma
 - **Don't edit accepted ADRs.** Add a new record and mark the old one superseded; only status changes after acceptance.
 - **Tests must not depend on today's numbers.** Compare against the frozen oracle or the current payload, never a literal from the daily feed.
 - **Readiness fields are add-only.** `window.__dashboardReady` fields each report one fact; never remove one.
+- **A comparison names its period.** Every figure measured against earlier years shows which years and how many. A comparison may fall back to the other period when a reservoir cannot answer, and must say so in the same sentence.
+- **Never subtract two shares with different denominators.** A share of land minus a share of reservoir capacity is not a quantity. It may rank rows and set a line's length; it may not be printed or given a baseline.
+- **A basemap has two layer stacks.** `basemap.referenceLayers` draw above every operational layer, so anything added to a map must sink them (`sinkBasemapReferenceLayers`) and must not assume operational index 0 is the bottom.
 
 ## Layout constraints already solved
 
@@ -63,6 +68,9 @@ Regressions here were each found by a failing test or a screenshot — the tests
 - `calcite-navigation` clips instead of scrolling, so an overflowed header amputates controls without widening the page — the smoke test measures each control's box against the viewport.
 - A `calcite-sheet` takes its height from `--calcite-sheet-height`; `--calcite-sheet-max-height` only caps it.
 - Controls go above the reservoir list, because the list scrolls inside its own box and anything after it hides behind a nested scroller.
+- A grid track sized `auto` grows to its longest content. The details panel was `minmax(0, auto) minmax(0, 1fr)` and collapsed to 261px/14px the moment a label had to name a period; labels stack above values now.
+- `innerText` returns what CSS transformed. A `text-transform: uppercase` changes the words every test and reader sees, not just how they look.
+- A header action that reports state must read it from the surface. One was written as `active` in the template and was lit from first paint whether its panel was open or shut.
 
 ## Environment quirks
 
