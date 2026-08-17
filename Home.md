@@ -23,6 +23,7 @@ A public dashboard for water conditions in Utah and the connected Colorado River
 - **[[Data Pipeline and Deployment]]** — the daily Python refresh, the snow and drought pipelines, and the GitHub Actions workflows.
 - **[[Development Guide]]** — quick start, commands, tests, and the conventions contributors must not break.
 - **[[Architecture Decision Records]]** — the full ADR index and why the history is immutable.
+- **[[Lessons Learned]]** — what went wrong more than once while building this with agentic AI, and what stopped it.
 - **[[FAQ]]** — Lake Powell, grey circles, late data, and other common questions.
 
 ## Project principles, in one paragraph

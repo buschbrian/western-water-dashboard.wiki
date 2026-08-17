@@ -7,4 +7,5 @@
 - [[Data Pipeline and Deployment]]
 - [[Development Guide]]
 - [[Architecture Decision Records]]
+- [[Lessons Learned]]
 - [[FAQ]]
