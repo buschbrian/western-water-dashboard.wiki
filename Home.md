@@ -29,3 +29,7 @@ A public dashboard for water conditions in Utah and the connected Colorado River
 ## Project principles, in one paragraph
 
 The data is fetched at runtime and never bundled, so the daily refresh commit *is* the deploy. Color comes from one class table shared by every renderer, legend, chart, and filter. All visible text is Simplified Technical English, enforced by tests. The map runs without an API key and refuses credential challenges. Every published reservoir is reachable by keyboard. Every comparison names the years it came from and how many of them there were, and two shares with different denominators are never subtracted into a single figure. And when a decision changes, the old decision record is not rewritten — a new one supersedes it, because the history is the point.
+
+## Who makes what
+
+The judgment is human; most of the typing is not. All of the UI/UX design, the geographic decisions (what is in scope, how reservoirs are assigned to drainage areas, what each map draws and at what level), and the visualization design (colour ramps, class bands, symbol composition, label placement, chart forms) are human-made. Most of the JavaScript/TypeScript and Python that implements those decisions is written with agentic AI, and every change lands through human review, the test suites, and the decision records. **[[Lessons Learned]]** is the candid record of how that division of labor works in practice — including what went wrong.

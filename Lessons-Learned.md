@@ -8,14 +8,14 @@ It is written from the repository's own record rather than from recollection —
 
 | | |
 |---|---|
-| Commits | 203 |
-| Architecture decision records | 46, of which **10 are superseded** |
+| Commits | 222 |
+| Architecture decision records | 53, of which **11 are superseded** |
 | Rules in [`CLAUDE.md`](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/CLAUDE.md) | 19, plus 14 layout constraints |
-| Unit tests | 597 |
-| Pipeline tests | 179 |
-| Browser assertions | 272, plus 14 accessibility runs per suite |
+| Unit tests | 615 |
+| Pipeline tests | 194 |
+| Browser assertions | 286, plus 14 accessibility runs per suite |
 
-The ten superseded records and the nineteen rules are the interesting figures. Neither was planned. Each one is a scar: something that went wrong, was understood, and was written down so it could not go wrong the same way again.
+The eleven superseded records and the nineteen rules are the interesting figures. Neither was planned. Each one is a scar: something that went wrong, was understood, and was written down so it could not go wrong the same way again.
 
 ## The mistake that kept coming back: fixing the wrong layer
 
@@ -43,6 +43,7 @@ A whole family of these, and the reason the project publishes readiness signals 
 - **A content policy broke the charts with no console violation**, because the SDK's workers `importScripts` from the CDN and simply hung.
 - **`ResizeObserver` never fires where nothing is compositing.** Its callbacks are delivered with the rendering steps, so in a hidden pane or headless CI they never arrive — while `getBoundingClientRect` reports the new size perfectly well.
 - **Turning on one component feature 404s an icon.** Enabling the shell panel's `resizable` pulled in a Calcite icon that was not in the committed asset set: a console error at every width, not a visibly missing glyph.
+- **A hover that reads a field no feature carries never errors — it just never resolves.** When the drainage areas moved to the hosted service, their features stopped carrying `area_name` and answered with `name` instead; the storage map's drainage hover card went silently dark while the reservoir hover beside it kept passing. Nothing threw, nothing logged, and the suite only drove that hover on two of the three maps. Found by a multi-agent review of the branch, confirmed by finally driving the third map's hover — which is now in the suite.
 
 Every one of these is invisible to reasoning and obvious to measurement. The part that agentic development genuinely helps with is that an agent can afford to measure *every time* — start a server, query the DOM, count the requests, read the layer list — where a person would reasonably trust the code and move on.
 

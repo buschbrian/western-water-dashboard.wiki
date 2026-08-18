@@ -30,6 +30,9 @@ They are younger than it. Jackson Flat's dam dates from 2017, so it has three ye
 **Does the history rank follow the comparison period?**
 No, and that is deliberate. A percentile needs the whole population of earlier values, not one median, and the population this site holds starts in 2015. Making the rank appear to follow the control while it did not would be worse than leaving it where it is, so it stays and the methods page says so.
 
+**Who builds this — AI or humans?**
+Both, with a clean division. All of the UI/UX design, the geographic decisions (what is in scope, how reservoirs are assigned, what each map draws), and the visualization design (colour ramps, class bands, symbols, labels, chart forms) are human-made. Most of the JavaScript/TypeScript and Python implementing those decisions is written with agentic AI, under human review, behind the test suites and decision records. The [[Lessons Learned]] page is the honest account of how that goes.
+
 **Can I use the data in my own project?**
 Yes. The JSON the site reads is published at stable paths with full field documentation — see [[Data and Public API]] and the [data page](https://buschbrian.github.io/utah-reservoir-dashboard/data.html). It refreshes every morning; source values are provisional and can be revised by their publishers.
 

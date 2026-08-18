@@ -10,15 +10,17 @@ The dashboard publishes the same checked JSON files it reads. The stable API pat
 | [`/api/snowpack.json`](https://buschbrian.github.io/utah-reservoir-dashboard/api/snowpack.json) | Daily site readings and drainage-area summaries for the water year, against the 1991–2020 climate period. | Every morning, independently of reservoirs. |
 | [`/data/drought/usdm-huc6.json`](https://buschbrian.github.io/utah-reservoir-dashboard/data/drought/usdm-huc6.json) | Share of each drainage area's land in each U.S. Drought Monitor class, with map week and release date. | When the weekly polygons are downloaded. |
 | [`/data/drought/usdm-current.geojson`](https://buschbrian.github.io/utah-reservoir-dashboard/data/drought/usdm-current.geojson) | The monitor's current national D0–D4 polygons, verified to describe one week. | Weekly. |
-| [`/api/reference.json`](https://buschbrian.github.io/utah-reservoir-dashboard/api/reference.json) | Reviewed full levels, dam-point evidence, Utah boundary, named drainage-area scopes. | When reviewed source data changes. |
+| [`/api/reference.json`](https://buschbrian.github.io/utah-reservoir-dashboard/api/reference.json) | Reviewed full levels, dam-point evidence, Utah boundary, and the drainage-area roster — each area's code, name, and states, with the hydrologic level the scope is expressed at. No drainage geometry: the maps draw outlines from the hosted Watershed Boundary Dataset, which took this file from 1,001 KB to 21 KB. | When reviewed source data changes. |
 
-All files carry a structure version. Failure behavior is conservative everywhere: if one provider request fails, the last good record stays and is marked late; a broadly failed refresh does not replace the last published file; an incomplete snow response keeps the last complete file.
+All files carry a structure version. Failure behavior is conservative everywhere: if one provider request fails, the last good record stays and is marked late; a broadly failed refresh does not replace the last published file; an incomplete snow response keeps the last complete file (up to 2% of stations may be absent, named and counted in the payload, before a snow day is refused).
+
+Two encoding notes for consumers. `snowpack.json` publishes the water-year calendar once (`series_dates`) and each site lists its days as positions into it — a position absent from a site's list means "no row for that day", which is a different fact from a row whose value is `null`. And every file answers conditional requests: GitHub Pages serves an `ETag`, so a client that revalidates (`cache: "no-cache"` in a browser) pays a 304 rather than the whole payload when nothing changed — which is how the dashboard itself fetches.
 
 ## Sources
 
 - **Storage observations** — Bureau of Reclamation ([RISE API](https://data.usbr.gov/)) and USDA Natural Resources Conservation Service ([AWDB API](https://wcc.sc.egov.usda.gov/awdbRestApi/swagger-ui.html)).
 - **Capacity** — U.S. Army Corps of Engineers National Inventory of Dams for Reclamation sites, committed in `capacities.json`; each capacity is tied to a position-confirmed dam. AWDB sites use the provider's reservoir metadata.
-- **Drainage areas** — six-digit hydrologic units from the USGS Watershed Boundary Dataset, committed in `huc6.geojson`.
+- **Drainage areas** — six-digit hydrologic units from the USGS Watershed Boundary Dataset. The reviewed polygons are committed in `huc6.geojson`, which stays the assignment source — which unit a reservoir belongs to is reproducible from a file and never depends on a service — while the outlines readers see are drawn at runtime from Esri Living Atlas copies of the same dataset, quantized to the view.
 - **State boundary** — the Utah Geospatial Resource Center's maintained Utah State Boundary, committed in `utah-boundary.geojson`; it drives both the map mask and point-in-state classification.
 - **Drought** — the U.S. Drought Monitor's weekly national polygons, downloaded by a checked fetcher that verifies all features describe the same week.
 - **Snow** — 217 verified monitoring sites, with the official 1991–2020 comparison period.

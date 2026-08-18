@@ -57,6 +57,9 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/Ma
 - **A comparison names its period.** Every figure measured against earlier years shows which years and how many. A comparison may fall back to the other period when a reservoir cannot answer, and must say so in the same sentence.
 - **Never subtract two shares with different denominators.** A share of land minus a share of reservoir capacity is not a quantity. It may rank rows and set a line's length; it may not be printed or given a baseline.
 - **A basemap has two layer stacks.** `basemap.referenceLayers` draw above every operational layer, so anything added to a map must sink them (`sinkBasemapReferenceLayers`) and must not assume operational index 0 is the bottom.
+- **Never fetch geometry into the browser to colour something.** Drainage outlines come from the hosted Watershed Boundary Dataset; a map colouring areas by this project's own numbers uses a unique-value renderer keyed on the area code.
+- **The maps draw the level the payload declares.** No client file names a hydrologic level — the scope arrives as `{ level, areas }`, and the code attribute is `watershedCodeField(level)`, never a literal `"huc6"`. A literal matches nothing the moment a scope publishes at another level, and the failure is a blank hover and a grey map, not an error.
+- **Measure payload cost gzipped, never raw.** GitHub Pages compresses the JSON; a raw byte count overstates what a reader pays by several times. Runtime fetches use `cache: "no-cache"` — revalidate, never serve a stored copy unasked.
 
 ## Layout constraints already solved
 
@@ -77,3 +80,5 @@ Regressions here were each found by a failing test or a screenshot — the tests
 - **The ArcGIS map canvas renders blank in headless Chromium** (and generally without a real GPU), even when the layers report ready — so smoke tests assert runtime state via `window.__dashboardReady` rather than trusting screenshots. It renders correctly in a real browser.
 - `requestAnimationFrame` never fires in a hidden browser pane, and `view.hitTest()` never settles there — hover cannot be exercised in that environment.
 - `node tools/profile-symbols.mjs` measures symbol and filter cost but requires a real, visible browser window, and refuses to run in CI rather than report a perfect score from a renderer that never drew.
+- **Playwright is not in `package.json` on purpose**, so any plain `npm install` prunes it and every browser test stops resolving it. Put it back the way CI installs it: `npm install --no-save --no-package-lock playwright`.
+- **A loaded hosted `FeatureLayer`'s `source` is truthy and is not a collection** — it is the SDK's internal source object, with no `.at`. Code that wants "the first feature from whatever kind of layer this is" must test for a collection by capability and fall back to `queryFeatures`, which answers from the layer without a render loop.

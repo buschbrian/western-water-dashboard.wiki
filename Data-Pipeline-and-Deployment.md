@@ -17,7 +17,7 @@ The data refresh, the site build, and the deploy are one chain: the pipeline com
 
 ## The snow refresh
 
-`refresh_snowpack.py` runs independently, so a snow-provider failure never blocks reservoir updates. It covers 217 verified monitoring sites — each confirmed against full-resolution federal watershed geometry, with the official 1991–2020 comparison period — and refuses to replace the last complete file if even one listed station is missing. Seasonal drainage-area values average station percentages and record how many sites reported.
+`refresh_snowpack.py` runs independently, so a snow-provider failure never blocks reservoir updates. It covers 217 verified monitoring sites — each confirmed against full-resolution federal watershed geometry, with the official 1991–2020 comparison period. Up to 2% of stations may fail to answer before the day is refused: these are solar-powered radios in the mountains in winter, and "every one answered" is not a condition that holds daily at any scale — the absent stations are named in the log and counted in the payload as a separate fact from stations that answered with an old reading. Past 2%, something is wrong with the service rather than with a few stations, and the last complete file stays. Seasonal drainage-area values average station percentages and record how many sites reported.
 
 ## The drought download
 
@@ -25,7 +25,9 @@ A checked downloader retrieves the U.S. Drought Monitor's weekly national D0–D
 
 ## Reference data
 
-Capacities (National Inventory of Dams, position-confirmed per dam), the UGRC Utah boundary, watershed boundaries, and named drainage-area scopes ship as one versioned reference export. It changes when reviewed source data changes, not on the daily schedule. Broader watershed research uses named scopes (`utah-connected`, `upper-colorado`) so an experiment cannot silently replace production geography.
+Capacities (National Inventory of Dams, position-confirmed per dam), the UGRC Utah boundary, and the drainage-area roster ship as one versioned reference export. It changes when reviewed source data changes, not on the daily schedule. The export carries each area's code, name, and states — not the polygons, which stay committed in the repository as the assignment source while the maps draw outlines from the hosted Watershed Boundary Dataset.
+
+Watershed scopes are a registry (`watershed_scopes.py`): each scope carries the hydrologic level it is expressed at (the level picks the service layer and the attribute the code arrives in), a plausibility band its unit count must land in, and a published flag. `published=False` means the geography exists to be fetched, measured, and reviewed and nothing draws it yet — which is how the western scopes (44 HUC-4 subregions, 75 HUC-6 basins, 571 HUC-8 subbasins, everything draining to the Pacific plus the Great Basin) sit in the repository today without changing anything a reader sees. Dam matching for candidate reservoirs confirms by position first and name second, screening out structures that could not hold the observed water.
 
 ## The three workflows
 

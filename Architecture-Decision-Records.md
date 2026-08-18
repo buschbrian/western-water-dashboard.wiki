@@ -39,7 +39,7 @@ Links go to the records in the repository. Superseded records remain part of the
 | [ADR-027](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-027-use-css-pixels-for-map-symbols-and-opening-labels.md) | Use CSS pixels for map symbols and opening labels | Superseded by ADR-030 |
 | [ADR-028](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-028-use-equal-bands-and-a-colorblind-safe-ramp.md) | Use equal storage bands and a colorblind-safe ramp | Accepted |
 | [ADR-029](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-029-the-table-narrows-where-the-map-dims.md) | The table narrows where the map dims | Accepted |
-| [ADR-030](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-030-draw-drainage-area-names-below-reservoirs.md) | Draw drainage-area names below reservoir symbols | Accepted |
+| [ADR-030](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-030-draw-drainage-area-names-below-reservoirs.md) | Draw drainage-area names below reservoir symbols | Superseded by ADR-047 |
 | [ADR-031](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-031-retire-comparison-implementations-and-redirect-their-urls.md) | Retire comparison implementations and redirect their URLs | Accepted |
 | [ADR-032](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-032-one-colour-language-per-map-across-pages.md) | One colour language per map, enforced across pages | Accepted |
 | [ADR-033](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-033-open-every-map-on-the-oceans-basemap.md) | Open every map on the Oceans basemap | Accepted |
@@ -56,6 +56,13 @@ Links go to the records in the repository. Superseded records remain part of the
 | [ADR-044](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-044-the-view-envelope-is-the-views-own.md) | The zoom envelope belongs to the view, not to the frozen module | Accepted |
 | [ADR-045](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-045-name-the-site-for-the-water-and-each-page-for-its-subject.md) | Name the site for the water, and each page for its own subject | Accepted |
 | [ADR-046](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-046-never-subtract-shares-with-different-denominators.md) | Never subtract two shares with different denominators | Accepted |
+| [ADR-047](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-047-let-the-label-engine-place-drainage-names.md) | Let the label engine place the drainage-area names | Accepted |
+| [ADR-048](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-048-publish-the-roster-not-the-polygons.md) | Publish the drainage roster, not the drainage polygons | Accepted |
+| [ADR-049](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-049-stop-publishing-the-drainage-polygons.md) | Stop publishing the drainage polygons | Accepted |
+| [ADR-050](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-050-the-drawn-level-is-the-scopes-not-the-views.md) | The drawn level is the scope's, not the view's | Accepted |
+| [ADR-051](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-051-revalidate-do-not-refetch.md) | Revalidate, do not refetch | Accepted |
+| [ADR-052](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-052-write-the-snow-calendar-once.md) | Write the snow calendar once | Accepted |
+| [ADR-053](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/docs/decisions/ADR-053-scope-the-west-by-drainage-not-longitude.md) | Scope the west by where the water goes, not by longitude | Accepted |
 
 ## Adding a new record
 
