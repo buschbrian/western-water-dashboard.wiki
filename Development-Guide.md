@@ -1,6 +1,6 @@
 # Development Guide
 
-What you need to build, test, and change the dashboard without breaking the rules the tests enforce. The repo's [`CLAUDE.md`](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/CLAUDE.md) / [`AGENTS.md`](https://github.com/buschbrian/utah-reservoir-dashboard/blob/main/AGENTS.md) carry the same conventions for coding agents.
+What you need to build, test, and change the dashboard without breaking the rules the tests enforce. The repo's [`CLAUDE.md`](https://github.com/buschbrian/western-water-dashboard/blob/main/CLAUDE.md) / [`AGENTS.md`](https://github.com/buschbrian/western-water-dashboard/blob/main/AGENTS.md) carry the same conventions for coding agents.
 
 ## Quick start
 
@@ -47,7 +47,7 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/Ma
 
 ## Conventions the tests will fail you for breaking
 
-- **Simplified Technical English in all visible text** — including `aria-label`s and live regions. Never `af`, `stale`, `cadence`, `RISE`, `AWDB`; always "acre-feet", "late data", "update schedule", "Bureau of Reclamation", "Natural Resources Conservation Service".
+- **Simplified Technical English in all visible text** — including `aria-label`s and live regions. Never `af`, `stale`, `cadence`, `RISE`, `AWDB`; always "acre-feet", "late data", "update schedule", "Bureau of Reclamation", "Natural Resources Conservation Service", "California Department of Water Resources", "Colorado Division of Water Resources". Sentences stay under 25 words.
 - **Color comes from one table.** Never write a break, color, or label anywhere but the class table; generate from it.
 - **Never import runtime data.** `reservoirs.json` is fetched, and the deploy fails if it appears in a bundle.
 - **No `@arcgis/core/widgets/*`**, no package-wide component imports, no second Calcite installation — an architecture test fails the build on each.
@@ -55,6 +55,7 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/Ma
 - **Tests must not depend on today's numbers.** Compare against the frozen oracle or the current payload, never a literal from the daily feed.
 - **Readiness fields are add-only.** `window.__dashboardReady` fields each report one fact; never remove one.
 - **A comparison names its period.** Every figure measured against earlier years shows which years and how many. A comparison may fall back to the other period when a reservoir cannot answer, and must say so in the same sentence.
+- **One drainage-area control per page**, and the place menus show their hierarchy as indented option groups whose headings carry the state (ADR-076).
 - **Never subtract two shares with different denominators.** A share of land minus a share of reservoir capacity is not a quantity. It may rank rows and set a line's length; it may not be printed or given a baseline.
 - **A basemap has two layer stacks.** `basemap.referenceLayers` draw above every operational layer, so anything added to a map must sink them (`sinkBasemapReferenceLayers`) and must not assume operational index 0 is the bottom.
 - **Never fetch geometry into the browser to colour something.** Drainage outlines come from the hosted Watershed Boundary Dataset; a map colouring areas by this project's own numbers uses a unique-value renderer keyed on the area code.

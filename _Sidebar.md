@@ -1,4 +1,4 @@
-**[Utah Water Dashboard](https://buschbrian.github.io/utah-reservoir-dashboard/)**
+**[Western Water Dashboard](https://buschbrian.github.io/western-water-dashboard/)**
 
 - [[Home]]
 - [[Using the Dashboard]]
