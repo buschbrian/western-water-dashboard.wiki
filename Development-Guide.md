@@ -15,29 +15,20 @@ The map needs network access for basemap services; stored reservoir data still l
 
 ## Commands
 
+Pick the smallest target that can fail on your change; run `verify:browser` for anything a browser renders, because layout, visible text, layers, URL state and console errors are invisible to the other targets.
+
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Vite development server. |
-| `npm run typecheck` | Strict TypeScript project check. |
-| `npm test` | Vitest unit suite. |
-| `npm run budget:sdk` | ArcGIS 5.1 bundle size budget. |
-| `npm run build` | Typecheck + tests + budget + production build of `dist/`. |
-| `python -m pytest tests/ -q` | Pipeline and drainage-area tests, no network needed. |
-| `node tests/smoke.mjs` | Compatibility-redirect contract in Chromium. |
-| `node tests/smoke-modern.mjs` | Full ArcGIS application smoke test. |
+| `npm run verify:fast` | Typecheck and the Vitest unit suite — the inner loop. |
+| `npm run verify:frontend` | Adds the ArcGIS 5.1 bundle budget and a production build of `dist/`. |
+| `npm run verify:pipeline` | pytest for pipeline, sources, geography and measurement. |
+| `npm run verify:browser` | Builds, then runs both Playwright smoke suites with axe-core at 1280, 390 and 360 pixels. |
+| `npm run verify:all` | Everything above, in order — before a cross-cutting merge. |
 | `python refresh_reservoirs.py --dry-run` | Validate a data refresh without writing. |
-| `python tools/build_normal_baselines.py` | Rebuild `normals.json`, the committed 1991–2020 climate normals. Slow (about 20 minutes, thirty years of readings for 69 reservoirs) and deliberately not part of any build — run it when the standard period moves or a reservoir joins the roster. |
-| `node tools/audit-transfer.mjs` | Per-page request, byte, and host audit. The measurement the content policy is written from. |
+| `python tools/build_normal_baselines.py --missing` | Build only the missing committed 1991–2020 normals (`--only` resumes an interrupted run; six concurrent workers finish a roster addition in minutes). Deliberately not part of any build. |
+| `node tools/audit-transfer.mjs` | Per-page request, byte, and host audit against a built `dist/`. The measurement the content policy is written from. |
 
-Verify before you finish:
-
-```bash
-npm run build
-python -m pytest tests/ -q
-mkdir -p screenshots
-node tests/smoke.mjs
-node tests/smoke-modern.mjs
-```
+The individual steps (`npm run typecheck`, `npm test`, `npm run budget:sdk`, `npm run build`, `node tests/smoke.mjs`, `node tests/smoke-modern.mjs`) all still exist and are what the targets compose.
 
 The smoke tests take `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` — a machine with Google Chrome does not need a second Chromium:
 
