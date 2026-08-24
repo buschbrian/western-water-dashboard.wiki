@@ -2,13 +2,13 @@
 
 **Live site:** https://buschbrian.github.io/western-water-dashboard/
 
-A public dashboard for water conditions across the American West: what is stored in the reservoirs, how much snow is in the mountains, and how much of the land is in drought. It follows five hydrologic regions (14–18) across eleven states — the Colorado River, Great Basin, Pacific Northwest and California systems — drawing 75 basins or 44 larger subregions, reading a reviewed western reservoir roster from four providers, and measuring snow at 637 mountain sites. Counts that move with provider reporting are read from the runtime payloads rather than written into the code.
+A public dashboard for water conditions across the American West: what is stored in the reservoirs, how much snow is in the mountains, and how much of the land is in drought. It follows five hydrologic regions (14–18) across eleven states — the Colorado River, Great Basin, Pacific Northwest and California systems — drawing 75 basins or 44 larger subregions, reading a reviewed western reservoir roster from five providers, and measuring snow at 637 mountain sites. Counts that move with provider reporting are read from the runtime payloads rather than written into the code.
 
 ## The surfaces
 
 | Page | What it shows |
 |---|---|
-| [Western Reservoir Storage](https://buschbrian.github.io/western-water-dashboard/) | Every published reservoir on an ArcGIS map — sized by full level, colored by percent full, with nested place filters, a month slider, a choice of comparison period, and a sortable table with CSV export. |
+| [Western Reservoir Storage](https://buschbrian.github.io/western-water-dashboard/) | Every published reservoir on an ArcGIS map — sized by full level, colored by percent full, with place filters running State to County to Area size to one hydrologic tier, a month slider, a choice of comparison period, and a sortable table with CSV export. |
 | [Western Storage Charts](https://buschbrian.github.io/western-water-dashboard/overview.html) | A weekly "what moved" digest, a cross-filtered ArcGIS Charts workspace, and an accessible exact-value table. |
 | [Reservoir Details](https://buschbrian.github.io/western-water-dashboard/reservoir.html?name=Lake%20Powell) | One reservoir at a time: its reading, both comparison periods with their sample sizes, twelve months of history, provenance, and a CSV download. Every published reservoir has one, linked from the map's details panel. |
 | [Western Snowpack](https://buschbrian.github.io/western-water-dashboard/snow.html) | Water stored in mountain snow at 637 measurement sites, against the 1991–2020 normal, opening on the season's peak. |
