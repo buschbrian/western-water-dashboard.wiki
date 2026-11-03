@@ -1,6 +1,6 @@
 # Using the Dashboard
 
-A reader's guide to the five views and the controls they share. Nothing here requires an account, a sign-in, or an API key.
+A reader's guide to the pages and the controls they share. Nothing here requires an account, a sign-in, or an API key.
 
 ## The storage map
 
@@ -16,11 +16,13 @@ The storage summary panel carries the analysis controls:
 - **Compare against** chooses which years "normal" means: the standard 1991–2020 climate period, which the map opens on and which the snowpack page has always used, or the years this site collects (2015 onward). 2015 onward is the driest stretch in the modern record here, so the choice matters — every comparison names its period and how many years stand behind it.
 - The **month slider** walks the map back through the months of published history (each reservoir carries twelve of its own). A month a reservoir never reported draws as a small grey circle, not an empty one.
 
+Some reservoirs carry a notice instead of a plain reading. A reservoir held below its full level by a dam safety order, one the operator keeps at a steady level all year, and one that keeps space empty to catch floods each say so in one fixed sentence, because for those the percent full does not mean what it means elsewhere (ADR-114). A reservoir the roster has put on hold shows a short notice where its reading used to be, never a number (ADR-115). The storage summary also states how much storage the daily-reporting reservoirs have gained since each one's own lowest reading in the last 120 days, and says "N of M daily reservoirs" so a reader knows how many could answer (ADR-134).
+
 The **table control** opens a panel under the map listing every reservoir the controls match, sortable by any column, paired with a bar chart that ranks them lowest percent full first. The download button writes exactly the rows and order on screen as a CSV file.
 
 ## Shareable links
 
-The address bar always describes the current view. Selection, filters, month, table state, and sort order are written as URL parameters (`?reservoir=`, `?state=`, `?county=`, `?area=`, `?drainage=`, `?level=`, `?class=`, `?late=`, `?month=`, `?table=`, `?sort=`, `?baseline=`), so any filtered, sorted view can be copied and sent — the recipient opens what the sender was looking at. Defaults are written as absence, so an untouched dashboard keeps a clean URL. `?county=` is page-local to the storage map and stays out of the portable set that follows a reader between pages. `?reservoirs=` is no longer read or written at all — an old link carrying it opens the current western view (ADR-087). A first visit with no link and no remembered place offers a short chooser — a state or a river basin and a subject — skippable in one action, never shown over a shared link; the place is remembered between visits and a link always outranks the memory. Every page header can reopen that chooser (ADR-086).
+The address bar always describes the current view. Selection, filters, month, table state, and sort order are written as URL parameters (`?reservoir=`, `?state=`, `?county=`, `?area=`, `?drainage=`, `?level=`, `?class=`, `?late=`, `?month=`, `?table=`, `?sort=`, `?baseline=`), so any filtered, sorted view can be copied and sent — the recipient opens what the sender was looking at. Defaults are written as absence, so an untouched dashboard keeps a clean URL. `?county=` is page-local to the storage map and stays out of the portable set that follows a reader between pages. `?reservoirs=` is no longer read or written at all — an old link carrying it opens the current western view (ADR-087). A first visit with no link and no remembered place offers a short chooser — a state or a river basin and a subject — skippable in one action, never shown over a shared link; the place is remembered between visits and a link always outranks the memory. The storage map loads its map code only after that question closes, so the question appears at once (ADR-120). Every page header can reopen that chooser (ADR-086).
 
 ## Storage charts
 
@@ -34,7 +36,23 @@ Every published reservoir has [a page of its own](https://buschbrian.github.io/w
 
 ## Snowpack
 
-The [snowpack page](https://buschbrian.github.io/western-water-dashboard/snow.html) shows snow water equivalent — the depth of water the snow would make if it melted — measured daily at 637 mountain sites across 51 basins in the eleven states the drawn scope reaches. Its place controls follow the same coarsest-to-finest order as the maps — State, Area size, then that tier — without County, because the site payload carries no verified five-digit county identity (ADR-094). The filters that narrow only the site table live in their own **Site options** pane, so a control that changes every figure is never mixed with one that changes a table. It carries the seasonal curve of mean percent of normal for the region or one drainage area, a map filling each drainage area by percent of normal for a chosen day, and per-site and per-basin season cards drawing one water year against its own 1991–2020 median, with published season timing marked. The map opens on the day the region held the most snow, because that is the day the rest of the season is judged against. Headline numbers require at least half the sites to report, so early-October flurries cannot become the page's largest number.
+The [snowpack page](https://buschbrian.github.io/western-water-dashboard/snow.html) shows snow water equivalent — the depth of water the snow would make if it melted — measured daily at about 640 mountain sites across 51 basins in the eleven states the drawn scope reaches. Its place controls follow the same coarsest-to-finest order as the maps — State, Area size, then that tier — without County, because the site payload carries no verified five-digit county identity (ADR-094). The filters that narrow only the site table live in their own **Site options** pane, so a control that changes every figure is never mixed with one that changes a table. It carries the seasonal curve of mean percent of normal for the region or one drainage area, a map filling each drainage area by percent of normal for a chosen day, and per-site and per-basin season cards drawing one water year against its own 1991–2020 median, with published season timing marked. The map opens on the day the region held the most snow in a finished season, because that is the day the rest of the season is judged against. When a new water year starts, the finished season stays readable: it is archived byte for byte on its last morning, the reader can choose between seasons, and the new season is called "most snow so far" rather than a high point until it ends (ADR-121). Where the normal snow is under one inch, an area or site is drawn as "too little normal snow to compare" instead of a misleading percentage. Headline numbers require at least half the sites to report, so early-October flurries cannot become the page's largest number.
+
+## Precipitation
+
+The [precipitation page](https://buschbrian.github.io/western-water-dashboard/precipitation.html) reads rain and snow caught at the same mountain sites. It shows the latest storm's one-, three- and seven-day totals (ADR-129), the total since 1 October against every year since 1991, and a map that fills each drainage area from the stations in it, in the snow map's colours (ADR-125, ADR-131). A **Rain | Soil moisture** switch changes the map to the week's change in soil moisture at the same stations, with frozen readings left out (ADR-142). The page began on the snowpack page and moved to its own address (ADR-130); `snow.html` is the snowpack page again.
+
+## River flow
+
+The [river flow page](https://buschbrian.github.io/western-water-dashboard/rivers.html) publishes daily mean flow at reviewed gauges, never a total or a rank (ADR-136). Every value shows its review status: a gauge shaped by reservoirs or reduced by diversions is labelled so, and a natural gauge is compared with the U.S. Geological Survey's day-of-year percentiles (ADR-137, ADR-138, ADR-144). The page is a small, hand-reviewed set, not a full river network.
+
+## Terminal lakes
+
+The [terminal lakes page](https://buschbrian.github.io/western-water-dashboard/lakes.html) shows natural lakes with no outlet, such as Walker Lake: surface level and volume, with no dam and no full level (ADR-112, ADR-118, ADR-119). They are a separate water type and never count in a reservoir total. The page is reached from the methods and data pages, not the header bar.
+
+## Sharing a figure
+
+A reservoir link shared in a message can show a picture. Two hand-kept share pages exist for Lake Powell and Lake Mead, each with a daily picture captured at deploy time and a committed fallback (ADR-141). The [story view](https://buschbrian.github.io/western-water-dashboard/story.html) is the embedding option: one figure, a theme that never persists, a layout that fits its frame, and nothing computed that the main pages do not already show (ADR-128). [Drought on the Ground](https://buschbrian.github.io/western-water-dashboard/landscape.html) pairs the drought measurements with photographs of the land.
 
 ## Drought
 

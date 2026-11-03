@@ -1,6 +1,6 @@
 # Architecture
 
-One typed ArcGIS application with two primary surfaces, three compatibility redirects, one frozen source oracle, and one Python pipeline.
+One typed ArcGIS application with several analytical surfaces, three documentation pages, three compatibility redirects, one frozen source oracle, and the Python pipelines. The repository's `docs/architecture/` is the maintained version of this page.
 
 ## The shape of the project
 
@@ -9,12 +9,15 @@ One typed ArcGIS application with two primary surfaces, three compatibility redi
 | `index.html`, `modern.html` + `src/` | Primary application — ArcGIS Maps SDK for JavaScript 5.1 map components with Calcite 5, in strict TypeScript. `modern.html` is a stable alias. |
 | `overview.html` + `src/overview*` | ArcGIS Charts data workspace and its shared filter model. |
 | `reservoir.html` + `src/reservoir*` | One reservoir at a time: reading, both comparisons, twelve-month history, provenance. One static shell fetching at runtime; a withdrawn reservoir's page explains the withdrawal instead of 404ing. |
-| `snow.html` + `src/snow*` | Snowpack view: seasonal curves, snow map, per-site season cards. |
+| `snow.html` + `src/snow*` | Snowpack view: seasonal curves, snow map, per-site season cards, and a choice between finished seasons (ADR-121). |
+| `precipitation.html` + `src/precipitation.ts` | Recent and season precipitation at the snow sites, and the week's soil-moisture change (ADR-130, ADR-142). |
+| `rivers.html`, `lakes.html` | Daily river flow at reviewed gauges (ADR-136) and natural terminal lakes (ADR-119), each with its own payload and validator. |
+| `story.html`, `public/share/`, `landscape.html` | The embeddable story view (ADR-128), the hand-kept share pages and pictures for a shared reservoir link (ADR-141), and the drought photographs page. |
 | `drought.html` + `src/drought*` | Drought view: weekly U.S. Drought Monitor coverage by drainage area. |
-| `methods.html`, `data.html` | Methods/sources page and public API documentation. |
+| `methods.html`, `data.html`, `terms.html` | Methods/sources page, public API documentation, and terms. |
 | `legacy/index.html`, `maplibre/index.html`, `explore.html` | Compatibility redirects from retired implementations ([ADR-031](https://github.com/buschbrian/western-water-dashboard/blob/main/docs/decisions/ADR-031-retire-comparison-implementations-and-redirect-their-urls.md)); `public/retired-route.js` translates saved URL state. |
 | `shared/reservoir-viz.js` | Frozen source-only color-table owner and test oracle. Never published, never loaded in a browser. |
-| `refresh_reservoirs.py`, `refresh_snowpack.py`, `huc.py` | The Python data pipeline — see [[Data Pipeline and Deployment]]. |
+| `refresh_reservoirs.py` + `pipeline/`, `refresh_snowpack.py`, `refresh_station_readings.py`, `refresh_soil_moisture.py`, `refresh_lakes.py`, `refresh_rivers.py`, `huc.py` | The Python data pipelines. `refresh_reservoirs.py` is the orchestrator and `pipeline/` holds one module per concern, with one adapter per provider — see [[Data Pipeline and Deployment]]. |
 
 The build is Vite; unit tests are Vitest; browser smoke tests are Playwright; the pipeline tests are pytest.
 
@@ -44,9 +47,13 @@ The build is Vite; unit tests are Vitest; browser smoke tests are Playwright; th
 12. **The maps draw the level the payload declares** ([ADR-050](https://github.com/buschbrian/western-water-dashboard/blob/main/docs/decisions/ADR-050-the-drawn-level-is-the-scopes-not-the-views.md)). No client file names a hydrologic level; the scope arrives as `{ level, areas }` and the code is read from the attribute that level names. Publishing a different geography is a payload change, not a code change.
 13. **Revalidate, do not refetch** ([ADR-051](https://github.com/buschbrian/western-water-dashboard/blob/main/docs/decisions/ADR-051-revalidate-do-not-refetch.md), [ADR-052](https://github.com/buschbrian/western-water-dashboard/blob/main/docs/decisions/ADR-052-write-the-snow-calendar-once.md)). Runtime fetches use `cache: "no-cache"` — never serve a stored copy without asking — so the morning's rewrite can never arrive stale and an unchanged file costs a 304 instead of its whole weight. Payload cost is measured gzipped, never raw, and the snow series writes its water-year calendar once with each site indexing into it: 54% off the wire, invisible to everything downstream because the validator rebuilds the rows.
 
+## Loading and fonts
+
+The storage map asks its first-visit question before it loads the map SDK, so the question is on screen at once ([ADR-120](https://github.com/buschbrian/western-water-dashboard/blob/main/docs/decisions/ADR-120-ask-where-to-start-before-loading-the-map.md)). The storage charts are drawn when they near the screen and are rebuilt, not reused ([ADR-132](https://github.com/buschbrian/western-water-dashboard/blob/main/docs/decisions/ADR-132-draw-storage-charts-when-they-near-the-screen.md)). The drought page fetches its ten years of weeks only when their cards come near the screen ([ADR-123](https://github.com/buschbrian/western-water-dashboard/blob/main/docs/decisions/ADR-123-draw-ten-years-of-drought-on-the-drought-page.md)). One variable font, Atkinson Hyperlegible Next, is served from this site and set through a single `--app-font` token ([ADR-133](https://github.com/buschbrian/western-water-dashboard/blob/main/docs/decisions/ADR-133-serve-atkinson-hyperlegible-next-from-this-site.md)).
+
 ## Resilience patterns
 
-**Anything that can wait forever has a deadline.** Runtime fetches go through one fetch module with timeouts; the basemap chain has its own; the chart render races an SDK event that has been observed never to arrive against a timer. Every loading state has a terminal state — a spinner that cannot resolve is an error nobody is being told about.
+**Anything that can wait forever has a deadline.** Runtime fetches go through one fetch module with timeouts; the basemap chain has its own 15-second budget, and an exhausted budget draws the reservoirs on a plain background ([ADR-101](https://github.com/buschbrian/western-water-dashboard/blob/main/docs/decisions/ADR-101-bound-the-basemap-chain-and-draw-the-data-without-it.md)); the chart render races an SDK event that has been observed never to arrive against a timer. Every loading state has a terminal state — a spinner that cannot resolve is an error nobody is being told about.
 
 **Readiness is observable.** Application surfaces publish `window.__dashboardReady`, where each field reports exactly one fact (reservoir count drawn, symbols held by the renderer, basemap degraded, and so on) — two fields reading the same expression once let a whole map layer be deleted without a test noticing. A field is never removed while the behaviour it reports still exists; when a control is retired the field that reported it goes with it, rather than staying behind reporting a constant ([ADR-090](https://github.com/buschbrian/western-water-dashboard/blob/main/docs/decisions/ADR-090-remove-retired-readiness-fields-with-the-controls.md)).
 

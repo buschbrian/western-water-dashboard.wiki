@@ -1,10 +1,10 @@
 # Development Guide
 
-What you need to build, test, and change the dashboard without breaking the rules the tests enforce. The repo's [`CLAUDE.md`](https://github.com/buschbrian/western-water-dashboard/blob/main/CLAUDE.md) / [`AGENTS.md`](https://github.com/buschbrian/western-water-dashboard/blob/main/AGENTS.md) carry the same conventions for coding agents.
+What you need to build, test, and change the dashboard without breaking the rules the tests enforce. The repo's [`CLAUDE.md`](https://github.com/buschbrian/western-water-dashboard/blob/main/CLAUDE.md) / [`AGENTS.md`](https://github.com/buschbrian/western-water-dashboard/blob/main/AGENTS.md) carry the same conventions for coding agents. `AGENTS.md` is a routing layer: it sends you to the nearest scoped `AGENTS.md`, to `docs/architecture/`, and to the procedure skills in `.claude/skills/`.
 
 ## Quick start
 
-Requirements: Node.js 22, Python 3.11+ (pipeline), and a Playwright Chromium for smoke tests.
+Requirements: Node.js 22, Python 3.12 or newer for the pipeline (CI runs 3.14), and a Chrome or Chromium that Playwright can drive for smoke tests.
 
 ```bash
 npm ci
@@ -21,7 +21,8 @@ Pick the smallest target that can fail on your change; run `verify:browser` for 
 |---|---|
 | `npm run verify:fast` | Typecheck and the Vitest unit suite — the inner loop. |
 | `npm run verify:frontend` | Adds the ArcGIS 5.1 bundle budget and a production build of `dist/`. |
-| `npm run verify:pipeline` | pytest for pipeline, sources, geography and measurement. |
+| `npm run verify:pipeline` | pytest for pipeline, sources, geography and measurement, and the committed drought-pair check. |
+| `npm run verify:worker` | The question service's own typecheck and tests. |
 | `npm run verify:browser` | Builds, then runs both Playwright smoke suites with axe-core at 1280, 390 and 360 pixels. |
 | `npm run verify:all` | Everything above, in order — before a cross-cutting merge. |
 | `python refresh_reservoirs.py --dry-run` | Validate a data refresh without writing. |
@@ -42,6 +43,8 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/Ma
 - **Color comes from one table.** Never write a break, color, or label anywhere but the class table; generate from it.
 - **Never import runtime data.** `reservoirs.json` is fetched, and the deploy fails if it appears in a bundle.
 - **No `@arcgis/core/widgets/*`**, no package-wide component imports, no second Calcite installation — an architecture test fails the build on each.
+- **Never hand-edit a generated file.** `data/generated-files.json` lists every generated path and its writer, and `tests/test_generated_files.py` holds that table true. Change the writer and run it. The `admitted_*.json` rosters are the exception: a person edits them, and every waiver needs a stated reason.
+- **Don't change a published method by accident.** A change to what a number means needs `METHOD_VERSION`, a normals rebuild and an ADR; a change to a field's shape needs a schema version. They are not interchangeable.
 - **Don't edit accepted ADRs.** Add a new record and mark the old one superseded; only status changes after acceptance.
 - **Tests must not depend on today's numbers.** Compare against the frozen oracle or the current payload, never a literal from the daily feed.
 - **Readiness fields each report one fact.** Add fields to `window.__dashboardReady` and never remove one while the behaviour it reports still exists — but a field is a verification seam, not public API, so a retired control takes its field with it ([ADR-090](https://github.com/buschbrian/western-water-dashboard/blob/main/docs/decisions/ADR-090-remove-retired-readiness-fields-with-the-controls.md)).
