@@ -55,7 +55,7 @@ Retired implementations keep their URLs as small accessible redirects that trans
 By policy the map runs anonymously and refuses credential challenges — a public dashboard should never show a password field. Failed basemaps fall through a keyless chain, and if every candidate fails, the reservoirs still draw over a plain background with a notice.
 
 **The map is blank in my automation/screenshot tool — is the site broken?**
-No. The ArcGIS canvas renders blank in headless Chromium (and generally without a real GPU) even when every layer is ready. Real browsers render it fine; automated checks should read the `window.__dashboardReady` signal instead of trusting pixels.
+The ArcGIS canvas can render blank in headless Chromium, depending on the graphics renderer, even when every layer is ready. Check the page's readiness signal and console errors, then inspect it in a real browser. A screenshot or a ready flag alone cannot establish that every map mark is correct.
 
 **Why does the month slider sometimes show more than twelve months?**
 Every reservoir carries twelve months of its own history, but a reservoir with late data carries an *older* twelve — so the months across the whole fleet span further back than any single reservoir's window. The slider covers every month some reservoir reported; the trend chart keeps the newest twelve it can see.

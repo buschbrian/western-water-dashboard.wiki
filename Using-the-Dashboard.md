@@ -26,13 +26,15 @@ The address bar always describes the current view. Selection, filters, month, ta
 
 ## Storage charts
 
-The [charts workspace](https://buschbrian.github.io/western-water-dashboard/overview.html) opens with **what moved this week**: how much water the region gained or lost over the last seven days, how far the combined level moved, how many reservoirs rose and fell, and which moved most — by volume, and separately by share of their own size, because those are usually different reservoirs. It says what it could not measure too: the reservoirs that report monthly cannot show a weekly change, snow has no comparison once the sites melt out, and only recent weeks of drought coverage carry their predecessor.
+The [charts workspace](https://buschbrian.github.io/western-water-dashboard/overview.html) opens with **what moved this week**: the storage gained or lost over the last seven days by the reservoirs matching the table's filters, how far their combined level moved, how many rose and fell, and which moved most — by volume, and separately by share of their own size. Its storage figures follow state, county, search, reporting, storage class, the drainage area and the Powell/Mead switches (ADR-149). Its snow and drought figures always describe the whole region, as their headings state. Monthly reservoirs cannot show a weekly storage change; the card also states when snow or drought has no comparison.
 
 Below it, the workspace answers comparison questions a map cannot. Its search, nested place filters, and reporting filter update the KPI strip, all six ArcGIS charts, and the semantic table as one view. Counties group under their state and basins under their subregion in the filter bar; the county list narrows to the chosen state while holding a county across subregion changes, because a county cuts across drainage areas. Each chart names its type, follows the page's light or dark theme, and offers exact values in the table for screen readers and precise reading.
 
 ## Reservoir pages
 
 Every published reservoir has [a page of its own](https://buschbrian.github.io/western-water-dashboard/reservoir.html?name=Lake%20Powell) at `reservoir.html?name=...` — the reading and what it is measured against, both comparison periods side by side with their sample sizes, the twelve-month chart and table, where the numbers come from (agency, station identifier, county, drainage area, full-level source), and a CSV download. A unique name works bare; two reservoirs sharing one need the state exactly as the map writes it — "Lost Creek, OR" — and an ambiguous link opens no reservoir rather than picking one. A reservoir whose feed goes quiet keeps its page: it says the reading was withdrawn rather than vanishing into an error.
+
+Lake Powell and Lake Mead lead with surface elevation above the reviewed datum and percent full. The elevation tile states its date when it is late or differs from the storage date. Elevation is a height, never a percent of a datum (ADR-135, ADR-151).
 
 ## Snowpack
 
@@ -42,9 +44,11 @@ The [snowpack page](https://buschbrian.github.io/western-water-dashboard/snow.ht
 
 The [precipitation page](https://buschbrian.github.io/western-water-dashboard/precipitation.html) reads rain and snow caught at the same mountain sites. It shows the latest storm's one-, three- and seven-day totals (ADR-129), the total since 1 October against every year since 1991, and a map that fills each drainage area from the stations in it, in the snow map's colours (ADR-125, ADR-131). A **Rain | Soil moisture** switch changes the map to the week's change in soil moisture at the same stations, with frozen readings left out (ADR-142). The page began on the snowpack page and moved to its own address (ADR-130); `snow.html` is the snowpack page again.
 
+The soil-moisture view names its end date and separates its largest increases from its largest decreases (ADR-151).
+
 ## River flow
 
-The [river flow page](https://buschbrian.github.io/western-water-dashboard/rivers.html) publishes daily mean flow at reviewed gauges, never a total or a rank (ADR-136). Every value shows its review status: a gauge shaped by reservoirs or reduced by diversions is labelled so, and a natural gauge is compared with the U.S. Geological Survey's day-of-year percentiles (ADR-137, ADR-138, ADR-144). The page is a small, hand-reviewed set, not a full river network.
+The [river flow page](https://buschbrian.github.io/western-water-dashboard/rivers.html) is in the page menu and navigation bar (ADR-148). An opening table compares the reviewed gauges, followed by cards grouped by their review tier. Every daily mean keeps its review status; gauges are never added together or ranked. A gauge shaped by reservoirs or reduced by diversions is labelled so. A natural gauge is compared with the U.S. Geological Survey's day-of-year percentiles only when that date has more than ten approved years; comparisons with fewer than thirty years say how many they use (ADR-144, ADR-145). The coverage note names the reviewed states: this is a small selection, not a full river network.
 
 ## Terminal lakes
 
@@ -53,6 +57,8 @@ The [terminal lakes page](https://buschbrian.github.io/western-water-dashboard/l
 ## Sharing a figure
 
 A reservoir link shared in a message can show a picture. Two hand-kept share pages exist for Lake Powell and Lake Mead, each with a daily picture captured at deploy time and a committed fallback (ADR-141). The [story view](https://buschbrian.github.io/western-water-dashboard/story.html) is the embedding option: one figure, a theme that never persists, a layout that fits its frame, and nothing computed that the main pages do not already show (ADR-128). [Drought on the Ground](https://buschbrian.github.io/western-water-dashboard/landscape.html) pairs the drought measurements with photographs of the land.
+
+The Powell and Mead pictures include the reading date, datum, observation source and a key for the compared water years. The [reporter guide](https://buschbrian.github.io/western-water-dashboard/reporters.html) explains citation and publishing requests; consult it before reproducing a chart or screenshot.
 
 ## Drought
 

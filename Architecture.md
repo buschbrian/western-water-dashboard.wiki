@@ -1,6 +1,6 @@
 # Architecture
 
-One typed ArcGIS application with several analytical surfaces, three documentation pages, three compatibility redirects, one frozen source oracle, and the Python pipelines. The repository's `docs/architecture/` is the maintained version of this page.
+One typed ArcGIS application with several analytical surfaces, methods, data, terms and reporter pages, three compatibility redirects, one frozen source oracle, and the Python pipelines. The repository's `docs/architecture/` is the maintained version of this page.
 
 ## The shape of the project
 

@@ -4,7 +4,7 @@ What you need to build, test, and change the dashboard without breaking the rule
 
 ## Quick start
 
-Requirements: Node.js 22, Python 3.12 or newer for the pipeline (CI runs 3.14), and a Chrome or Chromium that Playwright can drive for smoke tests.
+Requirements: Node.js 26, Python 3.12 or newer for the pipeline (CI runs 3.14), and a Chrome or Chromium that Playwright can drive for smoke tests.
 
 ```bash
 npm ci
@@ -23,7 +23,7 @@ Pick the smallest target that can fail on your change; run `verify:browser` for 
 | `npm run verify:frontend` | Adds the ArcGIS 5.1 bundle budget and a production build of `dist/`. |
 | `npm run verify:pipeline` | pytest for pipeline, sources, geography and measurement, and the committed drought-pair check. |
 | `npm run verify:worker` | The question service's own typecheck and tests. |
-| `npm run verify:browser` | Builds, then runs both Playwright smoke suites with axe-core at 1280, 390 and 360 pixels. |
+| `npm run verify:browser` | Builds, runs the redirect and page smoke suites with axe-core at 1280, 390 and 360 pixels, then runs the hosted-service-outage suite. |
 | `npm run verify:all` | Everything above, in order — before a cross-cutting merge. |
 | `python refresh_reservoirs.py --dry-run` | Validate a data refresh without writing. |
 | `python tools/build_normal_baselines.py --missing` | Build only the missing committed 1991–2020 normals (`--only` resumes an interrupted run; six concurrent workers finish a roster addition in minutes). Deliberately not part of any build. |
@@ -73,8 +73,8 @@ Regressions here were each found by a failing test or a screenshot — the tests
 
 ## Environment quirks
 
-- **The ArcGIS map canvas renders blank in headless Chromium** (and generally without a real GPU), even when the layers report ready — so smoke tests assert runtime state via `window.__dashboardReady` rather than trusting screenshots. It renders correctly in a real browser.
+- **The ArcGIS map canvas can render blank in headless Chromium**, depending on the graphics renderer, even when layers report ready. Smoke tests check runtime state, accessibility, layout and console errors. A screenshot or readiness flag alone cannot establish that every map mark is correct; colour balance, terrain, density and visual hierarchy still need a person in a real browser.
 - `requestAnimationFrame` never fires in a hidden browser pane, and `view.hitTest()` never settles there — hover cannot be exercised in that environment.
 - `node tools/profile-symbols.mjs` measures symbol and filter cost but requires a real, visible browser window, and refuses to run in CI rather than report a perfect score from a renderer that never drew.
-- **Playwright is not in `package.json` on purpose**, so any plain `npm install` prunes it and every browser test stops resolving it. Put it back the way CI installs it: `npm install --no-save --no-package-lock playwright`.
+- **Playwright is not in `package.json` on purpose**, so a plain `npm install` prunes it. Restore it with `bash scripts/install-playwright.sh`, the isolated installer CI uses. Use `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to select an existing system Chrome or Chromium.
 - **A loaded hosted `FeatureLayer`'s `source` is truthy and is not a collection** — it is the SDK's internal source object, with no `.at`. Code that wants "the first feature from whatever kind of layer this is" must test for a collection by capability and fall back to `queryFeatures`, which answers from the layer without a render loop.

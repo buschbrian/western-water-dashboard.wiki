@@ -20,6 +20,9 @@ A public dashboard for water conditions across the American West: what is stored
 | [Story View](https://buschbrian.github.io/western-water-dashboard/story.html) | One figure sized for a story to embed: precipitation at the snow sites, or the water stored above a reservoir (ADR-128). |
 | [Methods and sources](https://buschbrian.github.io/western-water-dashboard/methods.html) | Where every number comes from and how each value is worked out. |
 | [Public data API](https://buschbrian.github.io/western-water-dashboard/data.html) | Stable JSON paths, complete field definitions, and code examples. |
+| [For reporters](https://buschbrian.github.io/western-water-dashboard/reporters.html) | Citation, reading dates, comparison limits, and guidance for publishing charts or screenshots. |
+
+The [November 2 corrections](https://github.com/buschbrian/western-water-dashboard/pull/112) are live: reviewed storage exclusions, matching filter and place labels, river navigation and summaries, clearer Powell/Mead and share figures, the reporter guide, and precipitation documentation. A disputed provider reading can leave a reservoir marked late at its last accepted reading; it does not authorize an estimated replacement.
 
 ## Where to go in this wiki
 
